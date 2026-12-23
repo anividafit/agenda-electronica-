@@ -311,24 +311,26 @@ function abrirRegistro(fecha) {
   const ejercicios = rutina[diaSemana] || [];
   if (!ejercicios.length) {
     cont.innerHTML = '<p style="color:var(--text-soft);font-size:14px;">No hay ejercicios en tu rutina para este día.</p>';
+  } else {
+    const reg = registros[fecha] || {};
+    ejercicios.forEach((ej, i) => {
+      const data = (reg.ejercicios && reg.ejercicios[i]) || {};
+      const card = document.createElement('div');
+      card.className = 'ejercicio-card';
+      card.innerHTML = `<div class="ejercicio-nombre">${ej}</div>
+        <div class="fila-vars">
+          <div class="var-box"><label>Peso</label><input type="number" data-i="${i}" data-campo="peso" value="${data.peso||''}"></div>
+          <div class="var-box"><label>Series</label><input type="number" data-i="${i}" data-campo="series" value="${data.series||''}"></div>
+          <div class="var-box"><label>Reps</label><input type="number" data-i="${i}" data-campo="reps" value="${data.reps||''}"></div>
+          <div class="var-box"><label>RIR</label><input type="number" data-i="${i}" data-campo="rir" value="${data.rir||''}"></div>
+        </div>`;
+      cont.appendChild(card);
+    });
   }
-  const reg = registros[fecha] || {};
-  ejercicios.forEach((ej, i) => {
-    const data = (reg.ejercicios && reg.ejercicios[i]) || {};
-    const card = document.createElement('div');
-    card.className = 'ejercicio-card';
-    card.innerHTML = `<div class="ejercicio-nombre">${ej}</div>
-      <div class="fila-vars">
-        <div class="var-box"><label>Peso</label><input type="number" data-i="${i}" data-campo="peso" value="${data.peso||''}"></div>
-        <div class="var-box"><label>Series</label><input type="number" data-i="${i}" data-campo="series" value="${data.series||''}"></div>
-        <div class="var-box"><label>Reps</label><input type="number" data-i="${i}" data-campo="reps" value="${data.reps||''}"></div>
-        <div class="var-box"><label>RIR</label><input type="number" data-i="${i}" data-campo="rir" value="${data.rir||''}"></div>
-      </div>`;
-    cont.appendChild(card);
-  });
   document.getElementById('reg-notas').value = reg.notas || '';
   const foto = document.getElementById('foto-preview');
   if (reg.foto) { foto.src = reg.foto; foto.classList.remove('oculto'); } else foto.classList.add('oculto');
+  irA('registro');
 }
 function previewFoto(e) {
   const file = e.target.files[0];
@@ -370,7 +372,6 @@ function renderStats() {
     cont.innerHTML = '<p style="color:var(--text-soft);">Aún no hay entrenamientos registrados.</p>';
     return;
   }
-  // Volumen total por fecha (últimos 8)
   const ultimos = fechas.slice(-8);
   const volumenes = ultimos.map(f => {
     let total = 0;
@@ -385,7 +386,6 @@ function renderStats() {
     '</div><div class="barra-label">' + volumenes.map(v => v.fecha.slice(5)).join(' &nbsp; ') + '</div>';
   cont.appendChild(card);
 
-  // Mejores marcas por ejercicio
   const mejores = {};
   fechas.forEach(f => {
     (registros[f].ejercicios||[]).forEach((e, i) => {
@@ -399,7 +399,6 @@ function renderStats() {
     Object.entries(mejores).map(([k,v]) => `<div class="alerta">${k}: <b>${v} kg</b></div>`).join('');
   cont.appendChild(card2);
 
-  // Aviso de descarga (simple: 3 semanas seguidas con volumen creciente)
   const card3 = document.createElement('div');
   card3.className = 'stat-card';
   card3.innerHTML = '<b>🔔 Aviso</b>' + (volumenes.length >= 3 ? '<div class="alerta">Revisa tu volumen semanal. Si llevas 3 semanas subiendo, considera descarga.</div>' : '<div class="alerta">Aún no hay suficientes datos para avisarte.</div>');
