@@ -83,7 +83,6 @@ body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom:
 
 <button class="toggle-oscuro" onclick="toggleOscuro()">🌙</button>
 
-<!-- ============ INICIO ============ -->
 <div id="pantalla-inicio" class="pantalla activa">
   <div class="logo-box">
     <img src="logo.png" alt="Logo AnividaFit" onerror="this.style.display='none'">
@@ -96,7 +95,6 @@ body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom:
   <button class="menu-btn" onclick="irA('datos')">👤 Mis datos <span>›</span></button>
 </div>
 
-<!-- ============ MIS DATOS ============ -->
 <div id="pantalla-datos" class="pantalla">
   <div class="topbar">
     <button class="volver" onclick="irA('inicio')">←</button>
@@ -120,7 +118,6 @@ body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom:
   <button class="btn-guardar" onclick="guardarDatos()">Guardar datos</button>
 </div>
 
-<!-- ============ RUTINA ============ -->
 <div id="pantalla-rutina" class="pantalla">
   <div class="topbar">
     <button class="volver" onclick="irA('inicio')">←</button>
@@ -130,7 +127,6 @@ body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom:
   <button class="btn-guardar" onclick="guardarRutina()">Guardar rutina</button>
 </div>
 
-<!-- ============ CALENDARIO ============ -->
 <div id="pantalla-calendario" class="pantalla">
   <div class="topbar">
     <button class="volver" onclick="irA('inicio')">←</button>
@@ -148,7 +144,6 @@ body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom:
   </div>
 </div>
 
-<!-- ============ REGISTRO DÍA ============ -->
 <div id="pantalla-registro" class="pantalla">
   <div class="topbar">
     <button class="volver" onclick="irA('calendario')">←</button>
@@ -167,7 +162,6 @@ body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom:
   <button class="btn-guardar" onclick="guardarRegistro()">Guardar entrenamiento</button>
 </div>
 
-<!-- ============ ESTADÍSTICAS ============ -->
 <div id="pantalla-estadisticas" class="pantalla">
   <div class="topbar">
     <button class="volver" onclick="irA('inicio')">←</button>
@@ -178,7 +172,6 @@ body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom:
   <button class="btn-secundario" onclick="importarDatos()">Importar datos</button>
 </div>
 
-<!-- Barra inferior -->
 <div class="barra-inferior">
   <button class="nav-btn activo" onclick="irA('inicio')"><span class="icono">🏠</span>Inicio</button>
   <button class="nav-btn" onclick="irA('calendario')"><span class="icono">📅</span>Calendario</button>
@@ -187,7 +180,6 @@ body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom:
 </div>
 
 <script>
-// ===== ESTADO =====
 const DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 let rutina = JSON.parse(localStorage.getItem('af_rutina') || '{}');
 let registros = JSON.parse(localStorage.getItem('af_registros') || '{}');
@@ -195,7 +187,6 @@ let datos = JSON.parse(localStorage.getItem('af_datos') || '{}');
 let mesActual = new Date();
 let diaSeleccionado = null;
 
-// ===== NAVEGACIÓN =====
 function irA(p) {
   document.querySelectorAll('.pantalla').forEach(x => x.classList.remove('activa'));
   document.getElementById('pantalla-' + p).classList.add('activa');
@@ -212,7 +203,6 @@ function toggleOscuro() {
 }
 if (localStorage.getItem('af_oscuro') === '1') document.body.classList.add('oscuro');
 
-// ===== DATOS =====
 function cargarDatos() {
   for (const k in datos) {
     const el = document.getElementById('d-' + k);
@@ -228,7 +218,6 @@ function guardarDatos() {
   alert('Datos guardados ✅');
 }
 
-// ===== RUTINA =====
 function renderRutina() {
   const cont = document.getElementById('rutina-contenedor');
   cont.innerHTML = '';
@@ -269,7 +258,6 @@ function guardarRutina(mostrar = true) {
   if (mostrar) alert('Rutina guardada ✅');
 }
 
-// ===== CALENDARIO =====
 function renderCalendario() {
   const grid = document.getElementById('calendario-grid');
   const titulo = document.getElementById('mes-titulo');
@@ -301,6 +289,7 @@ function cambiarMes(delta) {
   mesActual.setMonth(mesActual.getMonth() + delta);
   renderCalendario();
 }
+
 function abrirRegistro(fecha) {
   diaSeleccionado = fecha;
   const [a,m,d] = fecha.split('-').map(Number);
@@ -330,8 +319,11 @@ function abrirRegistro(fecha) {
   document.getElementById('reg-notas').value = reg.notas || '';
   const foto = document.getElementById('foto-preview');
   if (reg.foto) { foto.src = reg.foto; foto.classList.remove('oculto'); } else foto.classList.add('oculto');
-  irA('registro');
+  document.querySelectorAll('.pantalla').forEach(x => x.classList.remove('activa'));
+  document.getElementById('pantalla-registro').classList.add('activa');
+  window.scrollTo(0,0);
 }
+
 function previewFoto(e) {
   const file = e.target.files[0];
   if (!file) return;
@@ -363,7 +355,6 @@ function guardarRegistro() {
   irA('calendario');
 }
 
-// ===== ESTADÍSTICAS =====
 function renderStats() {
   const cont = document.getElementById('stats-contenedor');
   cont.innerHTML = '';
@@ -405,7 +396,6 @@ function renderStats() {
   cont.appendChild(card3);
 }
 
-// ===== EXPORTAR / IMPORTAR =====
 function exportarDatos() {
   const data = { rutina, registros, datos };
   const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
@@ -438,7 +428,6 @@ function importarDatos() {
   input.click();
 }
 
-// ===== SERVICE WORKER =====
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
