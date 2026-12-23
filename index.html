@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff007f">
+<title>AnividaFit</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --text-soft: #666666;
+  --rosa: #ff007f;
+  --rosa-soft: #ffe6f2;
+  --borde: #eeeeee;
+  --card: #ffffff;
+  --verde: #22aa55;
+  --rojo: #dd3333;
+}
+body.oscuro {
+  --bg: #0d0d0d;
+  --text: #ffffff;
+  --text-soft: #aaaaaa;
+  --rosa: #ff2d95;
+  --rosa-soft: #2a0a1c;
+  --borde: #222222;
+  --card: #161616;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, 'Segoe UI', Roboto, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom: 90px; transition: 0.2s; }
+.pantalla { display: none; }
+.pantalla.activa { display: block; }
+.logo-box { text-align: center; padding: 20px 0 12px; }
+.logo-box img { max-width: 120px; border-radius: 14px; }
+.logo-titulo { font-size: 22px; font-weight: 800; letter-spacing: 2px; margin-top: 8px; }
+.logo-sub { font-size: 11px; color: var(--text-soft); letter-spacing: 3px; }
+.menu-btn { width: 100%; padding: 16px; margin-bottom: 10px; border-radius: 14px; border: 2px solid var(--rosa); background: var(--card); color: var(--text); font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.menu-btn.principal { background: var(--rosa); color: #fff; }
+.topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.volver { background: none; border: none; font-size: 24px; color: var(--rosa); cursor: pointer; }
+.titulo-pantalla { font-size: 20px; font-weight: 700; }
+.campo { margin-bottom: 12px; }
+.campo label { display: block; font-size: 12px; color: var(--text-soft); margin-bottom: 4px; font-weight: 600; }
+.campo input, .campo select, .campo textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1.5px solid var(--borde); background: var(--card); color: var(--text); font-size: 15px; }
+.campo input:focus, .campo textarea:focus { outline: none; border-color: var(--rosa); }
+.seccion-titulo { font-size: 11px; font-weight: 700; color: var(--rosa); letter-spacing: 1.5px; margin: 16px 0 8px; text-transform: uppercase; }
+.btn-guardar { width: 100%; padding: 14px; background: var(--rosa); color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+.btn-secundario { width: 100%; padding: 12px; background: var(--card); color: var(--rosa); border: 1.5px solid var(--rosa); border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+.calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 10px; }
+.dia-semana { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-soft); padding: 4px 0; }
+.dia { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 9px; font-size: 13px; font-weight: 600; background: var(--card); border: 1.5px solid var(--borde); cursor: pointer; position: relative; }
+.dia.toca { background: var(--rosa-soft); border-color: var(--rosa); color: var(--rosa); }
+.dia.hecho { background: var(--rosa); color: #fff; border-color: var(--rosa); }
+.dia.hecho::after { content: "✓"; position: absolute; bottom: 1px; right: 3px; font-size: 8px; }
+.ejercicio-card { background: var(--card); border: 1.5px solid var(--borde); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+.ejercicio-nombre { font-weight: 700; font-size: 15px; margin-bottom: 8px; color: var(--rosa); }
+.fila-vars { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 6px; }
+.var-box label { font-size: 10px; color: var(--text-soft); display: block; margin-bottom: 2px; }
+.var-box input { width: 100%; padding: 7px 4px; border-radius: 8px; border: 1.5px solid var(--borde); background: var(--bg); color: var(--text); font-size: 14px; text-align: center; }
+.dia-rutina { margin-bottom: 14px; }
+.dia-rutina-titulo { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.ejercicio-item { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1.5px solid var(--borde); padding: 9px 11px; border-radius: 10px; margin-bottom: 5px; font-size: 14px; }
+.btn-eliminar { background: none; border: none; color: var(--rojo); font-size: 17px; cursor: pointer; }
+.btn-agregar { width: 100%; padding: 9px; background: none; border: 1.5px dashed var(--rosa); color: var(--rosa); border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.stat-card { background: var(--card); border: 1.5px solid var(--borde); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+.barras { display: flex; align-items: flex-end; gap: 8px; height: 110px; margin-top: 10px; }
+.barra { flex: 1; background: var(--rosa); border-radius: 6px 6px 0 0; position: relative; display: flex; justify-content: center; min-height: 4px; }
+.barra span { position: absolute; top: -18px; font-size: 10px; font-weight: 700; color: var(--text-soft); }
+.barra-label { text-align: center; font-size: 10px; color: var(--text-soft); margin-top: 4px; }
+.alerta { background: var(--rosa-soft); border-left: 4px solid var(--rosa); padding: 10px; border-radius: 8px; margin-bottom: 8px; font-size: 13px; }
+.alerta b { color: var(--rosa); }
+.barra-inferior { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1.5px solid var(--borde); display: flex; justify-content: space-around; padding: 8px 0; z-index: 100; }
+.nav-btn { background: none; border: none; color: var(--text-soft); cursor: pointer; display: flex; flex-direction: column; align-items: center; font-size: 10px; gap: 2px; }
+.nav-btn.activo { color: var(--rosa); }
+.nav-btn .icono { font-size: 20px; }
+.toggle-oscuro { position: fixed; top: 12px; right: 12px; background: var(--card); border: 1.5px solid var(--borde); border-radius: 50%; width: 40px; height: 40px; font-size: 18px; cursor: pointer; z-index: 200; }
+.foto-preview { max-width: 100%; border-radius: 12px; margin-top: 8px; }
+.oculto { display: none; }
+</style>
+</head>
+<body>
+
+<button class="toggle-oscuro" onclick="toggleOscuro()">🌙</button>
+
+<!-- ============ INICIO ============ -->
+<div id="pantalla-inicio" class="pantalla activa">
+  <div class="logo-box">
+    <img src="logo.png" alt="Logo AnividaFit" onerror="this.style.display='none'">
+    <div class="logo-titulo">ANIVIDAFIT</div>
+    <div class="logo-sub">TU AGENDA DE FUERZA</div>
+  </div>
+  <button class="menu-btn principal" onclick="irA('calendario')">📅 Calendario <span>›</span></button>
+  <button class="menu-btn" onclick="irA('rutina')">💪 Mi rutina semanal <span>›</span></button>
+  <button class="menu-btn" onclick="irA('estadisticas')">📊 Estadísticas <span>›</span></button>
+  <button class="menu-btn" onclick="irA('datos')">👤 Mis datos <span>›</span></button>
+</div>
+
+<!-- ============ MIS DATOS ============ -->
+<div id="pantalla-datos" class="pantalla">
+  <div class="topbar">
+    <button class="volver" onclick="irA('inicio')">←</button>
+    <div class="titulo-pantalla">Mis datos</div>
+  </div>
+  <div class="seccion-titulo">Datos personales</div>
+  <div class="campo"><label>Nombre</label><input type="text" id="d-nombre"></div>
+  <div class="campo"><label>Edad</label><input type="number" id="d-edad"></div>
+  <div class="campo"><label>Sexo</label><select id="d-sexo"><option>Femenino</option><option>Masculino</option></select></div>
+  <div class="campo"><label>Patologías de base</label><input type="text" id="d-patologias" placeholder="Ninguna"></div>
+  <div class="campo"><label>Tiempo entrenando constante</label><input type="text" id="d-tiempo" placeholder="6 meses"></div>
+  <div class="seccion-titulo">Peso</div>
+  <div class="campo"><label>Peso inicial (kg)</label><input type="number" id="d-peso-ini"></div>
+  <div class="campo"><label>Peso objetivo (kg)</label><input type="number" id="d-peso-obj"></div>
+  <div class="seccion-titulo">Medidas corporales (cm)</div>
+  <div class="campo"><label>Brazos</label><input type="number" id="d-brazos"></div>
+  <div class="campo"><label>Cintura</label><input type="number" id="d-cintura"></div>
+  <div class="campo"><label>Busto</label><input type="number" id="d-busto"></div>
+  <div class="campo"><label>Glúteos</label><input type="number" id="d-gluteos"></div>
+  <div class="campo"><label>Muslos</label><input type="number" id="d-muslos"></div>
+  <button class="btn-guardar" onclick="guardarDatos()">Guardar datos</button>
+</div>
+
+<!-- ============ RUTINA ============ -->
+<div id="pantalla-rutina" class="pantalla">
+  <div class="topbar">
+    <button class="volver" onclick="irA('inicio')">←</button>
+    <div class="titulo-pantalla">Mi rutina semanal</div>
+  </div>
+  <div id="rutina-contenedor"></div>
+  <button class="btn-guardar" onclick="guardarRutina()">Guardar rutina</button>
+</div>
+
+<!-- ============ CALENDARIO ============ -->
+<div id="pantalla-calendario" class="pantalla">
+  <div class="topbar">
+    <button class="volver" onclick="irA('inicio')">←</button>
+    <div class="titulo-pantalla">Calendario</div>
+  </div>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+    <button class="volver" onclick="cambiarMes(-1)">◀</button>
+    <b id="mes-titulo"></b>
+    <button class="volver" onclick="cambiarMes(1)">▶</button>
+  </div>
+  <div class="calendario" id="calendario-grid"></div>
+  <div style="margin-top:12px; font-size:12px; color:var(--text-soft);">
+    <span style="color:var(--rosa);">■</span> Te toca entrenar &nbsp;
+    <span style="color:var(--rosa);">✓</span> Ya registrado
+  </div>
+</div>
+
+<!-- ============ REGISTRO DÍA ============ -->
+<div id="pantalla-registro" class="pantalla">
+  <div class="topbar">
+    <button class="volver" onclick="irA('calendario')">←</button>
+    <div class="titulo-pantalla" id="registro-titulo"></div>
+  </div>
+  <div id="registro-contenedor"></div>
+  <div class="campo">
+    <label>Notas (¿cómo te sentiste?)</label>
+    <textarea id="reg-notas" rows="3" placeholder="Me sentí fuerte..."></textarea>
+  </div>
+  <div class="campo">
+    <label>📷 Foto de comparación</label>
+    <input type="file" accept="image/*" id="reg-foto" onchange="previewFoto(event)">
+    <img id="foto-preview" class="foto-preview oculto">
+  </div>
+  <button class="btn-guardar" onclick="guardarRegistro()">Guardar entrenamiento</button>
+</div>
+
+<!-- ============ ESTADÍSTICAS ============ -->
+<div id="pantalla-estadisticas" class="pantalla">
+  <div class="topbar">
+    <button class="volver" onclick="irA('inicio')">←</button>
+    <div class="titulo-pantalla">Estadísticas</div>
+  </div>
+  <div id="stats-contenedor"></div>
+  <button class="btn-secundario" onclick="exportarDatos()">Exportar datos (backup)</button>
+  <button class="btn-secundario" onclick="importarDatos()">Importar datos</button>
+</div>
+
+<!-- Barra inferior -->
+<div class="barra-inferior">
+  <button class="nav-btn activo" onclick="irA('inicio')"><span class="icono">🏠</span>Inicio</button>
+  <button class="nav-btn" onclick="irA('calendario')"><span class="icono">📅</span>Calendario</button>
+  <button class="nav-btn" onclick="irA('rutina')"><span class="icono">💪</span>Rutina</button>
+  <button class="nav-btn" onclick="irA('estadisticas')"><span class="icono">📊</span>Stats</button>
+</div>
+
+<script>
+// ===== ESTADO =====
+const DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+let rutina = JSON.parse(localStorage.getItem('af_rutina') || '{}');
+let registros = JSON.parse(localStorage.getItem('af_registros') || '{}');
+let datos = JSON.parse(localStorage.getItem('af_datos') || '{}');
+let mesActual = new Date();
+let diaSeleccionado = null;
+
+// ===== NAVEGACIÓN =====
+function irA(p) {
+  document.querySelectorAll('.pantalla').forEach(x => x.classList.remove('activa'));
+  document.getElementById('pantalla-' + p).classList.add('activa');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('activo'));
+  window.scrollTo(0,0);
+  if (p === 'rutina') renderRutina();
+  if (p === 'calendario') renderCalendario();
+  if (p === 'estadisticas') renderStats();
+  if (p === 'datos') cargarDatos();
+}
+function toggleOscuro() {
+  document.body.classList.toggle('oscuro');
+  localStorage.setItem('af_oscuro', document.body.classList.contains('oscuro') ? '1' : '0');
+}
+if (localStorage.getItem('af_oscuro') === '1') document.body.classList.add('oscuro');
+
+// ===== DATOS =====
+function cargarDatos() {
+  for (const k in datos) {
+    const el = document.getElementById('d-' + k);
+    if (el) el.value = datos[k];
+  }
+}
+function guardarDatos() {
+  datos = {};
+  document.querySelectorAll('#pantalla-datos input, #pantalla-datos select').forEach(el => {
+    datos[el.id.replace('d-','')] = el.value;
+  });
+  localStorage.setItem('af_datos', JSON.stringify(datos));
+  alert('Datos guardados ✅');
+}
+
+// ===== RUTINA =====
+function renderRutina() {
+  const cont = document.getElementById('rutina-contenedor');
+  cont.innerHTML = '';
+  DIAS.forEach(dia => {
+    const div = document.createElement('div');
+    div.className = 'dia-rutina';
+    div.innerHTML = `<div class="dia-rutina-titulo">${dia}</div>`;
+    const ejercicios = rutina[dia] || [];
+    ejercicios.forEach((ej, i) => {
+      const item = document.createElement('div');
+      item.className = 'ejercicio-item';
+      item.innerHTML = `${ej} <button class="btn-eliminar" onclick="eliminarEjercicio('${dia}',${i})">🗑</button>`;
+      div.appendChild(item);
+    });
+    const btn = document.createElement('button');
+    btn.className = 'btn-agregar';
+    btn.textContent = '+ Agregar ejercicio';
+    btn.onclick = () => agregarEjercicio(dia);
+    div.appendChild(btn);
+    cont.appendChild(div);
+  });
+}
+function agregarEjercicio(dia) {
+  const nombre = prompt('Nombre del ejercicio:');
+  if (!nombre) return;
+  if (!rutina[dia]) rutina[dia] = [];
+  rutina[dia].push(nombre.trim());
+  guardarRutina(false);
+  renderRutina();
+}
+function eliminarEjercicio(dia, i) {
+  rutina[dia].splice(i, 1);
+  guardarRutina(false);
+  renderRutina();
+}
+function guardarRutina(mostrar = true) {
+  localStorage.setItem('af_rutina', JSON.stringify(rutina));
+  if (mostrar) alert('Rutina guardada ✅');
+}
+
+// ===== CALENDARIO =====
+function renderCalendario() {
+  const grid = document.getElementById('calendario-grid');
+  const titulo = document.getElementById('mes-titulo');
+  const año = mesActual.getFullYear(), mes = mesActual.getMonth();
+  titulo.textContent = mesActual.toLocaleDateString('es-ES', {month:'long', year:'numeric'});
+  grid.innerHTML = '';
+  ['L','M','M','J','V','S','D'].forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'dia-semana'; el.textContent = d;
+    grid.appendChild(el);
+  });
+  const primerDia = new Date(año, mes, 1).getDay();
+  const offset = (primerDia + 6) % 7;
+  for (let i=0;i<offset;i++) grid.appendChild(document.createElement('div'));
+  const diasEnMes = new Date(año, mes+1, 0).getDate();
+  for (let d=1; d<=diasEnMes; d++) {
+    const fecha = `${año}-${String(mes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const el = document.createElement('div');
+    el.className = 'dia';
+    el.textContent = d;
+    const diaSemana = DIAS[(new Date(año,mes,d).getDay()+6)%7];
+    if (rutina[diaSemana] && rutina[diaSemana].length) el.classList.add('toca');
+    if (registros[fecha]) el.classList.add('hecho');
+    el.onclick = () => abrirRegistro(fecha);
+    grid.appendChild(el);
+  }
+}
+function cambiarMes(delta) {
+  mesActual.setMonth(mesActual.getMonth() + delta);
+  renderCalendario();
+}
+function abrirRegistro(fecha) {
+  diaSeleccionado = fecha;
+  const [a,m,d] = fecha.split('-').map(Number);
+  const diaSemana = DIAS[(new Date(a,m-1,d).getDay()+6)%7];
+  document.getElementById('registro-titulo').textContent = `${diaSemana} ${d}/${m}`;
+  const cont = document.getElementById('registro-contenedor');
+  cont.innerHTML = '';
+  const ejercicios = rutina[diaSemana] || [];
+  if (!ejercicios.length) {
+    cont.innerHTML = '<p style="color:var(--text-soft);font-size:14px;">No hay ejercicios en tu rutina para este día.</p>';
+  }
+  const reg = registros[fecha] || {};
+  ejercicios.forEach((ej, i) => {
+    const data = (reg.ejercicios && reg.ejercicios[i]) || {};
+    const card = document.createElement('div');
+    card.className = 'ejercicio-card';
+    card.innerHTML = `<div class="ejercicio-nombre">${ej}</div>
+      <div class="fila-vars">
+        <div class="var-box"><label>Peso</label><input type="number" data-i="${i}" data-campo="peso" value="${data.peso||''}"></div>
+        <div class="var-box"><label>Series</label><input type="number" data-i="${i}" data-campo="series" value="${data.series||''}"></div>
+        <div class="var-box"><label>Reps</label><input type="number" data-i="${i}" data-campo="reps" value="${data.reps||''}"></div>
+        <div class="var-box"><label>RIR</label><input type="number" data-i="${i}" data-campo="rir" value="${data.rir||''}"></div>
+      </div>`;
+    cont.appendChild(card);
+  });
+  document.getElementById('reg-notas').value = reg.notas || '';
+  const foto = document.getElementById('foto-preview');
+  if (reg.foto) { foto.src = reg.foto; foto.classList.remove('oculto'); } else foto.classList.add('oculto');
+}
+function previewFoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const foto = document.getElementById('foto-preview');
+    foto.src = ev.target.result;
+    foto.classList.remove('oculto');
+    foto.dataset.data = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function guardarRegistro() {
+  if (!diaSeleccionado) return;
+  const cont = document.getElementById('registro-contenedor');
+  const ejercicios = [];
+  cont.querySelectorAll('.ejercicio-card').forEach((card, i) => {
+    const obj = {};
+    card.querySelectorAll('input').forEach(inp => obj[inp.dataset.campo] = inp.value);
+    ejercicios.push(obj);
+  });
+  registros[diaSeleccionado] = {
+    ejercicios,
+    notas: document.getElementById('reg-notas').value,
+    foto: document.getElementById('foto-preview').dataset.data || ''
+  };
+  localStorage.setItem('af_registros', JSON.stringify(registros));
+  alert('Entrenamiento guardado ✅');
+  irA('calendario');
+}
+
+// ===== ESTADÍSTICAS =====
+function renderStats() {
+  const cont = document.getElementById('stats-contenedor');
+  cont.innerHTML = '';
+  const fechas = Object.keys(registros).sort();
+  if (!fechas.length) {
+    cont.innerHTML = '<p style="color:var(--text-soft);">Aún no hay entrenamientos registrados.</p>';
+    return;
+  }
+  // Volumen total por fecha (últimos 8)
+  const ultimos = fechas.slice(-8);
+  const volumenes = ultimos.map(f => {
+    let total = 0;
+    (registros[f].ejercicios||[]).forEach(e => total += (+e.peso||0)*(+e.reps||0)*(+e.series||0));
+    return {fecha: f, vol: total};
+  });
+  const maxVol = Math.max(...volumenes.map(v=>v.vol), 1);
+  const card = document.createElement('div');
+  card.className = 'stat-card';
+  card.innerHTML = '<b>📊 Volumen total por sesión</b><div class="barras">' +
+    volumenes.map(v => `<div class="barra" style="height:${(v.vol/maxVol*100)}%;"><span>${Math.round(v.vol)}</span></div>`).join('') +
+    '</div><div class="barra-label">' + volumenes.map(v => v.fecha.slice(5)).join(' &nbsp; ') + '</div>';
+  cont.appendChild(card);
+
+  // Mejores marcas por ejercicio
+  const mejores = {};
+  fechas.forEach(f => {
+    (registros[f].ejercicios||[]).forEach((e, i) => {
+      const ejNombre = (rutina[DIAS[(new Date(f).getDay()+6)%7]]||[])[i] || 'Ejercicio '+(i+1);
+      if (!mejores[ejNombre] || (+e.peso||0) > mejores[ejNombre]) mejores[ejNombre] = +e.peso||0;
+    });
+  });
+  const card2 = document.createElement('div');
+  card2.className = 'stat-card';
+  card2.innerHTML = '<b>🏆 Mejores marcas (PRs)</b>' +
+    Object.entries(mejores).map(([k,v]) => `<div class="alerta">${k}: <b>${v} kg</b></div>`).join('');
+  cont.appendChild(card2);
+
+  // Aviso de descarga (simple: 3 semanas seguidas con volumen creciente)
+  const card3 = document.createElement('div');
+  card3.className = 'stat-card';
+  card3.innerHTML = '<b>🔔 Aviso</b>' + (volumenes.length >= 3 ? '<div class="alerta">Revisa tu volumen semanal. Si llevas 3 semanas subiendo, considera descarga.</div>' : '<div class="alerta">Aún no hay suficientes datos para avisarte.</div>');
+  cont.appendChild(card3);
+}
+
+// ===== EXPORTAR / IMPORTAR =====
+function exportarDatos() {
+  const data = { rutina, registros, datos };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'anividafit-backup.json';
+  a.click();
+}
+function importarDatos() {
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (data.rutina) rutina = data.rutina;
+        if (data.registros) registros = data.registros;
+        if (data.datos) datos = data.datos;
+        localStorage.setItem('af_rutina', JSON.stringify(rutina));
+        localStorage.setItem('af_registros', JSON.stringify(registros));
+        localStorage.setItem('af_datos', JSON.stringify(datos));
+        alert('Datos importados ✅');
+        irA('inicio');
+      } catch(e) { alert('Archivo inválido'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+// ===== SERVICE WORKER =====
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
