@@ -290,7 +290,7 @@ function cambiarMes(delta) {
   renderCalendario();
 }
 
-function function abrirRegistro(fecha) {
+function abrirRegistro(fecha) {
   diaSeleccionado = fecha;
   const [a,m,d] = fecha.split('-').map(Number);
   const diaSemana = DIAS[(new Date(a,m-1,d).getDay()+6)%7];
@@ -314,15 +314,6 @@ function function abrirRegistro(fecha) {
           <div class="var-box"><label>RIR</label><input type="number" data-i="${i}" data-campo="rir" value="${data.rir||''}"></div>
         </div>`;
       cont.appendChild(card);
-    });
-  }
-  document.getElementById('reg-notas').value = reg.notas || '';
-  const foto = document.getElementById('foto-preview');
-  if (reg.foto) { foto.src = reg.foto; foto.classList.remove('oculto'); } else foto.classList.add('oculto');
-  document.querySelectorAll('.pantalla').forEach(x => x.classList.remove('activa'));
-  document.getElementById('pantalla-registro').classList.add('activa');
-  window.scrollTo(0,0);
-}
     });
   }
   document.getElementById('reg-notas').value = reg.notas || '';
