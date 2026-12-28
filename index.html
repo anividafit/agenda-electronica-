@@ -71,21 +71,14 @@ body{background:var(--bg);color:var(--text);padding:16px;padding-bottom:90px;tra
 </style>
 </head>
 <body>
-
 <button class="toggle-oscuro" onclick="toggleOscuro()">🌙</button>
-
 <div id="pantalla-inicio" class="pantalla activa">
-  <div class="logo-box">
-    <img src="logo.png" alt="Logo AnividaFit" onerror="this.style.display='none'">
-    <div class="logo-titulo">ANIVIDAFIT</div>
-    <div class="logo-sub">TU AGENDA DE FUERZA</div>
-  </div>
+  <div class="logo-box"><img src="logo.png" alt="Logo" onerror="this.style.display='none'"><div class="logo-titulo">ANIVIDAFIT</div><div class="logo-sub">TU AGENDA DE FUERZA</div></div>
   <button class="menu-btn principal" onclick="irA('calendario')">📅 Calendario <span>›</span></button>
   <button class="menu-btn" onclick="irA('rutina')">💪 Mi rutina semanal <span>›</span></button>
   <button class="menu-btn" onclick="irA('estadisticas')">📊 Estadísticas <span>›</span></button>
   <button class="menu-btn" onclick="irA('datos')">👤 Mis datos <span>›</span></button>
 </div>
-
 <div id="pantalla-datos" class="pantalla">
   <div class="topbar"><button class="volver" onclick="irA('inicio')">←</button><div class="titulo-pantalla">Mis datos</div></div>
   <div class="seccion-titulo">Datos personales</div>
@@ -97,7 +90,7 @@ body{background:var(--bg);color:var(--text);padding:16px;padding-bottom:90px;tra
   <div class="seccion-titulo">Peso</div>
   <div class="campo"><label>Peso inicial (kg)</label><input type="number" id="d-peso-ini"></div>
   <div class="campo"><label>Peso objetivo (kg)</label><input type="number" id="d-peso-obj"></div>
-  <div class="seccion-titulo">Medidas corporales iniciales (cm)</div>
+  <div class="seccion-titulo">Medidas iniciales (cm)</div>
   <div class="campo"><label>Brazos</label><input type="number" id="d-brazos"></div>
   <div class="campo"><label>Cintura</label><input type="number" id="d-cintura"></div>
   <div class="campo"><label>Busto</label><input type="number" id="d-busto"></div>
@@ -105,34 +98,26 @@ body{background:var(--bg);color:var(--text);padding:16px;padding-bottom:90px;tra
   <div class="campo"><label>Muslos</label><input type="number" id="d-muslos"></div>
   <button class="btn-guardar" onclick="guardarDatos()">Guardar datos</button>
 </div>
-
 <div id="pantalla-rutina" class="pantalla">
   <div class="topbar"><button class="volver" onclick="irA('inicio')">←</button><div class="titulo-pantalla">Mi rutina semanal</div></div>
   <div id="rutina-contenedor"></div>
   <button class="btn-guardar" onclick="guardarRutina()">Guardar rutina</button>
 </div>
-
 <div id="pantalla-calendario" class="pantalla">
   <div class="topbar"><button class="volver" onclick="irA('inicio')">←</button><div class="titulo-pantalla">Calendario</div></div>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <button class="volver" onclick="cambiarMes(-1)">◀</button><b id="mes-titulo"></b><button class="volver" onclick="cambiarMes(1)">▶</button>
-  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><button class="volver" onclick="cambiarMes(-1)">◀</button><b id="mes-titulo"></b><button class="volver" onclick="cambiarMes(1)">▶</button></div>
   <div class="calendario" id="calendario-grid"></div>
-  <div style="margin-top:12px;font-size:12px;color:var(--text-soft);">
-    <span style="color:var(--rosa);">■</span> Te toca &nbsp;<span style="color:var(--rosa);">✓</span> Registrado &nbsp;<span style="color:#888;">■</span> Descarga
-  </div>
+  <div style="margin-top:12px;font-size:12px;color:var(--text-soft);"><span style="color:var(--rosa);">■</span> Te toca &nbsp;<span style="color:var(--rosa);">✓</span> Registrado &nbsp;<span style="color:#888;">■</span> Descarga</div>
   <button class="btn-secundario" onclick="abrirMedicionSemanal()">📏 Registrar peso/medidas de esta semana</button>
 </div>
-
 <div id="pantalla-registro" class="pantalla">
   <div class="topbar"><button class="volver" onclick="irA('calendario')">←</button><div class="titulo-pantalla" id="registro-titulo"></div></div>
   <div id="registro-contenedor"></div>
-  <div class="campo"><label>Notas del día (¿cómo te sentiste?)</label><textarea id="reg-notas" rows="3" placeholder="Me sentí fuerte..."></textarea></div>
+  <div class="campo"><label>Notas del día</label><textarea id="reg-notas" rows="3" placeholder="Me sentí fuerte..."></textarea></div>
   <div class="campo"><label>📷 Foto de progreso</label><input type="file" accept="image/*" id="reg-foto" onchange="previewFoto(event)"><img id="foto-preview" class="foto-preview oculto"></div>
   <button class="btn-guardar" onclick="guardarRegistro()">Guardar entrenamiento</button>
-  <button class="btn-secundario" onclick="marcarDescarga()">Marcar como semana de descarga</button>
+  <button class="btn-secundario" onclick="marcarDescarga()">Marcar como día de descarga</button>
 </div>
-
 <div id="pantalla-medicion" class="pantalla">
   <div class="topbar"><button class="volver" onclick="irA('calendario')">←</button><div class="titulo-pantalla">Peso y medidas</div></div>
   <div class="campo"><label>Peso (kg)</label><input type="number" id="m-peso"></div>
@@ -143,34 +128,24 @@ body{background:var(--bg);color:var(--text);padding:16px;padding-bottom:90px;tra
   <div class="campo"><label>Muslos (cm)</label><input type="number" id="m-muslos"></div>
   <button class="btn-guardar" onclick="guardarMedicion()">Guardar medición</button>
 </div>
-
 <div id="pantalla-estadisticas" class="pantalla">
   <div class="topbar"><button class="volver" onclick="irA('inicio')">←</button><div class="titulo-pantalla">Estadísticas</div></div>
   <div id="stats-contenedor"></div>
   <button class="btn-secundario" onclick="abrirGaleria()">🖼️ Galería y comparación de fotos</button>
-  <button class="btn-secundario" onclick="exportarDatos()">Exportar datos (backup)</button>
+  <button class="btn-secundario" onclick="exportarDatos()">Exportar datos</button>
   <button class="btn-secundario" onclick="importarDatos()">Importar datos</button>
 </div>
-
 <div id="pantalla-galeria" class="pantalla">
   <div class="topbar"><button class="volver" onclick="irA('estadisticas')">←</button><div class="titulo-pantalla">Galería de fotos</div></div>
   <div id="galeria-contenedor" class="galeria"></div>
-  <div class="campo"><label>Comparar fechas</label>
-    <select id="comp-antes"></select>
-    <select id="comp-despues"></select>
-  </div>
+  <div class="campo"><label>Comparar fechas</label><select id="comp-antes"></select><select id="comp-despues"></select></div>
   <button class="btn-guardar" onclick="compararFotos()">Comparar</button>
   <div id="comparar-contenedor" class="comparar"></div>
 </div>
-
 <div class="barra-inferior">
   <button class="nav-btn activo" onclick="irA('inicio')"><span class="icono">🏠</span>Inicio</button>
   <button class="nav-btn" onclick="irA('calendario')"><span class="icono">📅</span>Calendario</button>
   <button class="nav-btn" onclick="irA('rutina')"><span class="icono">💪</span>Rutina</button>
-  <button class="nav-btn" onclick="irA('estadisticas')"><span class="icono">📊</span>Stats</button>
-</div>
-
-<script>
 const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 let rutina=JSON.parse(localStorage.getItem('af_rutina')||'{}');
 let registros=JSON.parse(localStorage.getItem('af_registros')||'{}');
@@ -180,203 +155,38 @@ let descargas=JSON.parse(localStorage.getItem('af_descargas')||'[]');
 let mesActual=new Date();
 let diaSeleccionado=null;
 
-function irA(p){
-  document.querySelectorAll('.pantalla').forEach(x=>x.classList.remove('activa'));
-  document.getElementById('pantalla-'+p).classList.add('activa');
-  window.scrollTo(0,0);
-  if(p==='rutina')renderRutina();
-  if(p==='calendario')renderCalendario();
-  if(p==='estadisticas')renderStats();
-  if(p==='datos')cargarDatos();
-}
+function irA(p){document.querySelectorAll('.pantalla').forEach(x=>x.classList.remove('activa'));document.getElementById('pantalla-'+p).classList.add('activa');window.scrollTo(0,0);if(p==='rutina')renderRutina();if(p==='calendario')renderCalendario();if(p==='estadisticas')renderStats();if(p==='datos')cargarDatos();}
 function toggleOscuro(){document.body.classList.toggle('oscuro');localStorage.setItem('af_oscuro',document.body.classList.contains('oscuro')?'1':'0');}
 if(localStorage.getItem('af_oscuro')==='1')document.body.classList.add('oscuro');
 
 function cargarDatos(){for(const k in datos){const el=document.getElementById('d-'+k);if(el)el.value=datos[k];}}
-function guardarDatos(){
-  datos={};
-  document.querySelectorAll('#pantalla-datos input,#pantalla-datos select').forEach(el=>{datos[el.id.replace('d-','')]=el.value;});
-  localStorage.setItem('af_datos',JSON.stringify(datos));
-  alert('Datos guardados ✅');
-}
+function guardarDatos(){datos={};document.querySelectorAll('#pantalla-datos input,#pantalla-datos select').forEach(el=>{datos[el.id.replace('d-','')]=el.value;});localStorage.setItem('af_datos',JSON.stringify(datos));alert('Datos guardados ✅');}
 
-function renderRutina(){
-  const cont=document.getElementById('rutina-contenedor');cont.innerHTML='';
-  DIAS.forEach(dia=>{
-    const div=document.createElement('div');div.className='dia-rutina';
-    div.innerHTML=`<div class="dia-rutina-titulo">${dia}</div>`;
-    const ejercicios=rutina[dia]||[];
-    ejercicios.forEach((ej,i)=>{
-      const item=document.createElement('div');item.className='ejercicio-item';
-      item.innerHTML=`<div class="fila"><b>${ej.nombre}</b><button class="btn-eliminar" onclick="eliminarEjercicio('${dia}',${i})">🗑</button></div>
-      <div class="plan">Plan: <input type="number" value="${ej.series||3}" onchange="editarPlan('${dia}',${i},'series',this.value)"> series × <input type="number" value="${ej.reps||8}" onchange="editarPlan('${dia}',${i},'reps',this.value)"> reps, RIR <input type="number" value="${ej.rir||2}" onchange="editarPlan('${dia}',${i},'rir',this.value)"></div>`;
-      div.appendChild(item);
-    });
-    const btn=document.createElement('button');btn.className='btn-agregar';btn.textContent='+ Agregar ejercicio';btn.onclick=()=>agregarEjercicio(dia);div.appendChild(btn);
-    cont.appendChild(div);
-  });
-}
-function agregarEjercicio(dia){
-  const nombre=prompt('Nombre del ejercicio:');if(!nombre)return;
-  if(!rutina[dia])rutina[dia]=[];
-  rutina[dia].push({nombre:nombre.trim(),series:3,reps:8,rir:2});
-  guardarRutina(false);renderRutina();
-}
+function renderRutina(){const cont=document.getElementById('rutina-contenedor');cont.innerHTML='';DIAS.forEach(dia=>{const div=document.createElement('div');div.className='dia-rutina';div.innerHTML=`<div class="dia-rutina-titulo">${dia}</div>`;const ejercicios=rutina[dia]||[];ejercicios.forEach((ej,i)=>{const item=document.createElement('div');item.className='ejercicio-item';item.innerHTML=`<div class="fila"><b>${ej.nombre}</b><button class="btn-eliminar" onclick="eliminarEjercicio('${dia}',${i})">🗑</button></div><div class="plan">Plan: <input type="number" value="${ej.series||3}" onchange="editarPlan('${dia}',${i},'series',this.value)"> series × <input type="number" value="${ej.reps||8}" onchange="editarPlan('${dia}',${i},'reps',this.value)"> reps, RIR <input type="number" value="${ej.rir||2}" onchange="editarPlan('${dia}',${i},'rir',this.value)"></div>`;div.appendChild(item);});const btn=document.createElement('button');btn.className='btn-agregar';btn.textContent='+ Agregar ejercicio';btn.onclick=()=>agregarEjercicio(dia);div.appendChild(btn);cont.appendChild(div);});}
+function agregarEjercicio(dia){const nombre=prompt('Nombre del ejercicio:');if(!nombre)return;if(!rutina[dia])rutina[dia]=[];rutina[dia].push({nombre:nombre.trim(),series:3,reps:8,rir:2});guardarRutina(false);renderRutina();}
 function eliminarEjercicio(dia,i){rutina[dia].splice(i,1);guardarRutina(false);renderRutina();}
 function editarPlan(dia,i,campo,valor){rutina[dia][i][campo]=+valor;guardarRutina(false);}
 function guardarRutina(mostrar=true){localStorage.setItem('af_rutina',JSON.stringify(rutina));if(mostrar)alert('Rutina guardada ✅');}
 
-function renderCalendario(){
-  const grid=document.getElementById('calendario-grid');const titulo=document.getElementById('mes-titulo');
-  const año=mesActual.getFullYear(),mes=mesActual.getMonth();
-  titulo.textContent=mesActual.toLocaleDateString('es-ES',{month:'long',year:'numeric'});
-  grid.innerHTML='';
-  ['L','M','M','J','V','S','D'].forEach(d=>{const el=document.createElement('div');el.className='dia-semana';el.textContent=d;grid.appendChild(el);});
-  const primerDia=new Date(año,mes,1).getDay();const offset=(primerDia+6)%7;
-  for(let i=0;i<offset;i++)grid.appendChild(document.createElement('div'));
-  const diasEnMes=new Date(año,mes+1,0).getDate();
-  for(let d=1;d<=diasEnMes;d++){
-    const fecha=`${año}-${String(mes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const el=document.createElement('div');el.className='dia';el.textContent=d;
-    const diaSemana=DIAS[(new Date(año,mes,d).getDay()+6)%7];
-    if(rutina[diaSemana]&&rutina[diaSemana].length)el.classList.add('toca');
-    if(registros[fecha])el.classList.add('hecho');
-    if(descargas.includes(fecha))el.classList.add('descarga');
-    el.onclick=()=>abrirRegistro(fecha);grid.appendChild(el);
-  }
-}
+function renderCalendario(){const grid=document.getElementById('calendario-grid');const titulo=document.getElementById('mes-titulo');const año=mesActual.getFullYear(),mes=mesActual.getMonth();titulo.textContent=mesActual.toLocaleDateString('es-ES',{month:'long',year:'numeric'});grid.innerHTML='';['L','M','M','J','V','S','D'].forEach(d=>{const el=document.createElement('div');el.className='dia-semana';el.textContent=d;grid.appendChild(el);});const primerDia=new Date(año,mes,1).getDay();const offset=(primerDia+6)%7;for(let i=0;i<offset;i++)grid.appendChild(document.createElement('div'));const diasEnMes=new Date(año,mes+1,0).getDate();for(let d=1;d<=diasEnMes;d++){const fecha=`${año}-${String(mes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const el=document.createElement('div');el.className='dia';el.textContent=d;const diaSemana=DIAS[(new Date(año,mes,d).getDay()+6)%7];if(rutina[diaSemana]&&rutina[diaSemana].length)el.classList.add('toca');if(registros[fecha])el.classList.add('hecho');if(descargas.includes(fecha))el.classList.add('descarga');el.onclick=()=>abrirRegistro(fecha);grid.appendChild(el);}}
 function cambiarMes(delta){mesActual.setMonth(mesActual.getMonth()+delta);renderCalendario();}
 
-function abrirRegistro(fecha){
-  diaSeleccionado=fecha;
-  const [a,m,d]=fecha.split('-').map(Number);
-  const diaSemana=DIAS[(new Date(a,m-1,d).getDay()+6)%7];
-  document.getElementById('registro-titulo').textContent=`${diaSemana} ${d}/${m}`;
-  const cont=document.getElementById('registro-contenedor');cont.innerHTML='';
-  const ejercicios=rutina[diaSemana]||[];const reg=registros[fecha]||{};
-  if(!ejercicios.length){
-    cont.innerHTML='<p style="color:var(--text-soft);font-size:14px;">No hay ejercicios en tu rutina para este día.</p>';
-  }else{
-    ejercicios.forEach((ej,i)=>{
-      const data=(reg.ejercicios&&reg.ejercicios[i])||{};
-      const card=document.createElement('div');card.className='ejercicio-card';
-      let seriesHtml='';
-      const nSeries=data.series&&data.series.length?data.series.length:ej.series;
-      for(let s=0;s<nSeries;s++){
-        const sd=(data.series&&data.series[s])||{};
-        seriesHtml+=`<div class="serie-fila"><span class="num">S${s+1}</span>
-          <input type="number" placeholder="kg" data-serie="${s}" data-campo="peso" value="${sd.peso||''}">
-          <input type="number" placeholder="reps" data-serie="${s}" data-campo="reps" value="${sd.reps||''}">
-          <input type="number" placeholder="RIR" data-serie="${s}" data-campo="rir" value="${sd.rir||''}">
-        </div>`;
-      }
-      card.innerHTML=`<div class="ejercicio-nombre">${ej.nombre}</div>${seriesHtml}`;
-      card.dataset.ejercicio=ej.nombre;
-      cont.appendChild(card);
-    });
-  }
-  document.getElementById('reg-notas').value=reg.notas||'';
-  const foto=document.getElementById('foto-preview');
-  if(reg.foto){foto.src=reg.foto;foto.classList.remove('oculto');foto.dataset.data=reg.foto;}
-  else{foto.classList.add('oculto');foto.dataset.data='';}
-  document.querySelectorAll('.pantalla').forEach(x=>x.classList.remove('activa'));
-  document.getElementById('pantalla-registro').classList.add('activa');
-  window.scrollTo(0,0);
-}
-function previewFoto(e){
-  const file=e.target.files[0];if(!file)return;
-  const reader=new FileReader();
-  reader.onload=ev=>{const foto=document.getElementById('foto-preview');foto.src=ev.target.result;foto.classList.remove('oculto');foto.dataset.data=ev.target.result;};
-  reader.readAsDataURL(file);
-}
-function guardarRegistro(){
-  if(!diaSeleccionado)return;
-  const cont=document.getElementById('registro-contenedor');const ejercicios=[];
-  cont.querySelectorAll('.ejercicio-card').forEach(card=>{
-    const nombre=card.dataset.ejercicio;const series=[];
-    card.querySelectorAll('.serie-fila').forEach(fila=>{
-      const obj={};fila.querySelectorAll('input').forEach(inp=>obj[inp.dataset.campo]=inp.value);series.push(obj);
-    });
-    ejercicios.push({nombre,series});
-  });
-  registros[diaSeleccionado]={ejercicios,notas:document.getElementById('reg-notas').value,foto:document.getElementById('foto-preview').dataset.data||''};
-  localStorage.setItem('af_registros',JSON.stringify(registros));
-  alert('Entrenamiento guardado ✅');irA('calendario');
-}
-function marcarDescarga(){
-  if(!diaSeleccionado)return;
-  if(descargas.includes(diaSeleccionado))descargas=descargas.filter(f=>f!==diaSeleccionado);
-  else descargas.push(diaSeleccionado);
-  localStorage.setItem('af_descargas',JSON.stringify(descargas));
-  alert('Día marcado como descarga');irA('calendario');
-}
+function abrirRegistro(fecha){diaSeleccionado=fecha;const [a,m,d]=fecha.split('-').map(Number);const diaSemana=DIAS[(new Date(a,m-1,d).getDay()+6)%7];document.getElementById('registro-titulo').textContent=`${diaSemana} ${d}/${m}`;const cont=document.getElementById('registro-contenedor');cont.innerHTML='';const ejercicios=rutina[diaSemana]||[];const reg=registros[fecha]||{};if(!ejercicios.length){cont.innerHTML='<p style="color:var(--text-soft);font-size:14px;">No hay ejercicios en tu rutina para este día.</p>';}else{ejercicios.forEach((ej,i)=>{const data=(reg.ejercicios&&reg.ejercicios[i])||{};const card=document.createElement('div');card.className='ejercicio-card';let seriesHtml='';const nSeries=data.series&&data.series.length?data.series.length:ej.series;for(let s=0;s<nSeries;s++){const sd=(data.series&&data.series[s])||{};seriesHtml+=`<div class="serie-fila"><span class="num">S${s+1}</span><input type="number" placeholder="kg" data-serie="${s}" data-campo="peso" value="${sd.peso||''}"><input type="number" placeholder="reps" data-serie="${s}" data-campo="reps" value="${sd.reps||''}"><input type="number" placeholder="RIR" data-serie="${s}" data-campo="rir" value="${sd.rir||''}"></div>`;}card.innerHTML=`<div class="ejercicio-nombre">${ej.nombre}</div>${seriesHtml}`;card.dataset.ejercicio=ej.nombre;cont.appendChild(card);});}document.getElementById('reg-notas').value=reg.notas||'';const foto=document.getElementById('foto-preview');if(reg.foto){foto.src=reg.foto;foto.classList.remove('oculto');foto.dataset.data=reg.foto;}else{foto.classList.add('oculto');foto.dataset.data='';}document.querySelectorAll('.pantalla').forEach(x=>x.classList.remove('activa'));document.getElementById('pantalla-registro').classList.add('activa');window.scrollTo(0,0);}
+function previewFoto(e){const file=e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=ev=>{const foto=document.getElementById('foto-preview');foto.src=ev.target.result;foto.classList.remove('oculto');foto.dataset.data=ev.target.result;};reader.readAsDataURL(file);}
+function guardarRegistro(){if(!diaSeleccionado)return;const cont=document.getElementById('registro-contenedor');const ejercicios=[];cont.querySelectorAll('.ejercicio-card').forEach(card=>{const nombre=card.dataset.ejercicio;const series=[];card.querySelectorAll('.serie-fila').forEach(fila=>{const obj={};fila.querySelectorAll('input').forEach(inp=>obj[inp.dataset.campo]=inp.value);series.push(obj);});ejercicios.push({nombre,series});});registros[diaSeleccionado]={ejercicios,notas:document.getElementById('reg-notas').value,foto:document.getElementById('foto-preview').dataset.data||''};localStorage.setItem('af_registros',JSON.stringify(registros));alert('Entrenamiento guardado ✅');irA('calendario');}
+function marcarDescarga(){if(!diaSeleccionado)return;if(descargas.includes(diaSeleccionado))descargas=descargas.filter(f=>f!==diaSeleccionado);else descargas.push(diaSeleccionado);localStorage.setItem('af_descargas',JSON.stringify(descargas));alert('Día marcado como descarga');irA('calendario');}
 
-function fechaSemana(d){
-  const lunes=new Date(d);const day=d.getDay()||7;
-  lunes.setDate(d.getDate()-day+1);
-  return lunes.toISOString().slice(0,10);
-}
-function abrirMedicionSemanal(){
-  const hoy=new Date();const semana=fechaSemana(hoy);const m=mediciones[semana]||{};
-  document.getElementById('m-peso').value=m.peso||'';
-  document.getElementById('m-brazos').value=m.brazos||'';
-  document.getElementById('m-cintura').value=m.cintura||'';
-  document.getElementById('m-busto').value=m.busto||'';
-  document.getElementById('m-gluteos').value=m.gluteos||'';
-  document.getElementById('m-muslos').value=m.muslos||'';
-  irA('medicion');
-}
-function guardarMedicion(){
-  const hoy=new Date();const semana=fechaSemana(hoy);
-  mediciones[semana]={peso:document.getElementById('m-peso').value,brazos:document.getElementById('m-brazos').value,cintura:document.getElementById('m-cintura').value,busto:document.getElementById('m-busto').value,gluteos:document.getElementById('m-gluteos').value,muslos:document.getElementById('m-muslos').value};
-  localStorage.setItem('af_mediciones',JSON.stringify(mediciones));
-  alert('Medición guardada ✅');irA('calendario');
-}function renderStats(){
-  const cont=document.getElementById('stats-contenedor');cont.innerHTML='';
-  const fechas=Object.keys(registros).sort();
-  if(!fechas.length){cont.innerHTML='<p style="color:var(--text-soft);">Aún no hay entrenamientos registrados.</p>';return;}
-  const ultimos=fechas.slice(-8);
-  const volumenes=ultimos.map(f=>{
-    let total=0;
-    (registros[f].ejercicios||[]).forEach(e=>{(e.series||[]).forEach(s=>total+=(+s.peso||0)*(+s.reps||0));});
-    return {fecha:f,vol:total};
-  });
-  const maxVol=Math.max(...volumenes.map(v=>v.vol),1);
-  const card=document.createElement('div');card.className='stat-card';
-  card.innerHTML='<b>📊 Volumen total por sesión</b><div class="barras">'+volumenes.map(v=>`<div class="barra" style="height:${(v.vol/maxVol*100)}%;"><span>${Math.round(v.vol)}</span></div>`).join('')+'</div><div class="barra-label">'+volumenes.map(v=>v.fecha.slice(5)).join(' &nbsp; ')+'</div>';
-  cont.appendChild(card);
+function fechaSemana(d){const lunes=new Date(d);const day=d.getDay()||7;lunes.setDate(d.getDate()-day+1);return lunes.toISOString().slice(0,10);}
+function abrirMedicionSemanal(){const hoy=new Date();const semana=fechaSemana(hoy);const m=mediciones[semana]||{};document.getElementById('m-peso').value=m.peso||'';document.getElementById('m-brazos').value=m.brazos||'';document.getElementById('m-cintura').value=m.cintura||'';document.getElementById('m-busto').value=m.busto||'';document.getElementById('m-gluteos').value=m.gluteos||'';document.getElementById('m-muslos').value=m.muslos||'';irA('medicion');}
+function guardarMedicion(){const hoy=new Date();const semana=fechaSemana(hoy);mediciones[semana]={peso:document.getElementById('m-peso').value,brazos:document.getElementById('m-brazos').value,cintura:document.getElementById('m-cintura').value,busto:document.getElementById('m-busto').value,gluteos:document.getElementById('m-gluteos').value,muslos:document.getElementById('m-muslos').value};localStorage.setItem('af_mediciones',JSON.stringify(mediciones));alert('Medición guardada ✅');irA('calendario');}
 
-  const mejores={};
-  fechas.forEach(f=>{(registros[f].ejercicios||[]).forEach(e=>{(e.series||[]).forEach(s=>{if(!mejores[e.nombre]||(+s.peso||0)>mejores[e.nombre])mejores[e.nombre]=+s.peso||0;});});});
-  const card2=document.createElement('div');card2.className='stat-card';
-  card2.innerHTML='<b>🏆 Mejores marcas (PRs)</b>'+Object.entries(mejores).map(([k,v])=>`<div class="alerta">${k}: <b>${v} kg</b></div>`).join('');
-  cont.appendChild(card2);
+function renderStats(){const cont=document.getElementById('stats-contenedor');cont.innerHTML='';const fechas=Object.keys(registros).sort();if(!fechas.length){cont.innerHTML='<p style="color:var(--text-soft);">Aún no hay entrenamientos registrados.</p>';return;}const ultimos=fechas.slice(-8);const volumenes=ultimos.map(f=>{let total=0;(registros[f].ejercicios||[]).forEach(e=>{(e.series||[]).forEach(s=>total+=(+s.peso||0)*(+s.reps||0));});return {fecha:f,vol:total};});const maxVol=Math.max(...volumenes.map(v=>v.vol),1);const card=document.createElement('div');card.className='stat-card';card.innerHTML='<b>📊 Volumen total por sesión</b><div class="barras">'+volumenes.map(v=>`<div class="barra" style="height:${(v.vol/maxVol*100)}%;"><span>${Math.round(v.vol)}</span></div>`).join('')+'</div><div class="barra-label">'+volumenes.map(v=>v.fecha.slice(5)).join(' &nbsp; ')+'</div>';cont.appendChild(card);const mejores={};fechas.forEach(f=>{(registros[f].ejercicios||[]).forEach(e=>{(e.series||[]).forEach(s=>{if(!mejores[e.nombre]||(+s.peso||0)>mejores[e.nombre])mejores[e.nombre]=+s.peso||0;});});});const card2=document.createElement('div');card2.className='stat-card';card2.innerHTML='<b>🏆 Mejores marcas (PRs)</b>'+Object.entries(mejores).map(([k,v])=>`<div class="alerta">${k}: <b>${v} kg</b></div>`).join('');cont.appendChild(card2);if(Object.keys(mediciones).length){const ms=Object.entries(mediciones).sort();const card3=document.createElement('div');card3.className='stat-card';card3.innerHTML='<b>📏 Evolución de medidas</b>'+ms.map(([k,m])=>`<div class="medicion-card">${k}: Peso ${m.peso||'-'} · Brazos ${m.brazos||'-'} · Cintura ${m.cintura||'-'} · Glúteos ${m.gluteos||'-'}</div>`).join('');cont.appendChild(card3);}const card4=document.createElement('div');card4.className='stat-card';card4.innerHTML='<b>🔔 Aviso</b>'+(volumenes.length>=3?'<div class="alerta">Revisa tu volumen semanal. Si llevas 3 semanas subiendo, considera descarga.</div>':'<div class="alerta">Aún no hay suficientes datos para avisarte.</div>');cont.appendChild(card4);}
 
-  if(Object.keys(mediciones).length){
-    const ms=Object.entries(mediciones).sort();
-    const card3=document.createElement('div');card3.className='stat-card';
-    card3.innerHTML='<b>📏 Evolución de medidas</b>'+ms.map(([k,m])=>`<div class="medicion-card">${k}: Peso ${m.peso||'-'} · Brazos ${m.brazos||'-'} · Cintura ${m.cintura||'-'} · Glúteos ${m.gluteos||'-'}</div>`).join('');
-    cont.appendChild(card3);
-  }
+function abrirGaleria(){const cont=document.getElementById('galeria-contenedor');cont.innerHTML='';const conFoto=Object.entries(registros).filter(([f,r])=>r.foto).sort();if(!conFoto.length){cont.innerHTML='<p style="color:var(--text-soft);">Aún no hay fotos guardadas.</p>';return;}conFoto.forEach(([f,r])=>{const img=document.createElement('img');img.src=r.foto;img.title=f;img.onclick=()=>{document.getElementById('comp-antes').value=f;};cont.appendChild(img);});const selA=document.getElementById('comp-antes');const selB=document.getElementById('comp-despues');selA.innerHTML='';selB.innerHTML='';conFoto.forEach(([f])=>{selA.innerHTML+=`<option value="${f}">${f}</option>`;selB.innerHTML+=`<option value="${f}">${f}</option>`;});selB.selectedIndex=conFoto.length-1;irA('galeria');}
+function compararFotos(){const a=document.getElementById('comp-antes').value;const b=document.getElementById('comp-despues').value;const cont=document.getElementById('comparar-contenedor');cont.innerHTML='';if(registros[a]&&registros[a].foto){cont.innerHTML+=`<div><img src="${registros[a].foto}"><div class="comp-label">Antes: ${a}</div></div>`;}if(registros[b]&&registros[b].foto){cont.innerHTML+=`<div><img src="${registros[b].foto}"><div class="comp-label">Después: ${b}</div></div>`;}}
 
-  const card4=document.createElement('div');card4.className='stat-card';
-  card4.innerHTML='<b>🔔 Aviso</b>'+(volumenes.length>=3?'<div class="alerta">Revisa tu volumen semanal. Si llevas 3 semanas subiendo, considera descarga.</div>':'<div class="alerta">Aún no hay suficientes datos para avisarte.</div>');
-  cont.appendChild(card4);
-}
-
-function abrirGaleria(){
-  const cont=document.getElementById('galeria-contenedor');cont.innerHTML='';
-  const conFoto=Object.entries(registros).filter(([f,r])=>r.foto).sort();
-  if(!conFoto.length){cont.innerHTML='<p style="color:var(--text-soft);">Aún no hay fotos guardadas.</p>';return;}
-  conFoto.forEach(([f,r])=>{
-    const img=document.createElement('img');img.src=r.foto;img.title=f;img.onclick=()=>{document.getElementById('comp-antes').value=f;};cont.appendChild(img);
-  });
-  const selA=document.getElementById('comp-antes');const selB=document.getElementById('comp-despues');
-  selA.innerHTML='';selB.innerHTML='';
-  conFoto.forEach(([f])=>{selA.innerHTML+=`<option value="${f}">${f}</option>`;selB.innerHTML+=`<option value="${f}">${f}</option>`;});
-  selB.selectedIndex=conFoto.length-1;
-}
-function compararFotos(){
-  const a=document.getElementById('comp-antes').value;const b=document.getElementById('comp-despues').value;
-  const cont=document.getElementById('comparar-contenedor');cont.innerHTML='';
-  if(registros[a]&&registros[a].foto){cont.innerHTML+=`<div><img src="${registros[a].foto}"><div class="comp-label">Antes
+function exportarDatos(){const data={rutina,registros,datos,mediciones,descargas};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='anividafit-backup.json';a.click();}
+function importarD
+  <button class="nav-btn" onclick="irA('estadisticas')"><span class="icono">📊</span>Stats</button>
+</div>
+<script>
