@@ -35,7 +35,7 @@ function guardarDatos(){
     datos[el.id.replace('d-','')]=el.value;
   });
   localStorage.setItem('af_datos',JSON.stringify(datos));
-  alert('Datos guardados ✅');
+  alert('Datos guardados');
 }
 
 function renderRutina(){
@@ -44,19 +44,19 @@ function renderRutina(){
   DIAS.forEach(dia=>{
     const div=document.createElement('div');
     div.className='dia-rutina';
-    div.innerHTML=`<div class="dia-rutina-titulo">${dia}</div>`;
+    div.innerHTML='<div class="dia-rutina-titulo">'+dia+'</div>';
     const ejercicios=rutina[dia]||[];
     ejercicios.forEach((ej,i)=>{
       const item=document.createElement('div');
       item.className='ejercicio-item';
-      item.innerHTML=`<div class="fila"><b>${ej.nombre}</b><button class="btn-eliminar" onclick="eliminarEjercicio('${dia}',${i})">🗑</button></div>
-      <div class="plan">Plan: <input type="number" value="${ej.series||3}" onchange="editarPlan('${dia}',${i},'series',this.value)"> series × <input type="number" value="${ej.reps||8}" onchange="editarPlan('${dia}',${i},'reps',this.value)"> reps, RIR <input type="number" value="${ej.rir||2}" onchange="editarPlan('${dia}',${i},'rir',this.value)"></div>`;
+      item.innerHTML='<div class="fila"><b>'+ej.nombre+'</b><button class="btn-eliminar" onclick="eliminarEjercicio(\''+dia+'\','+i+')">X</button></div>'+
+        '<div class="plan">Plan: <input type="number" value="'+(ej.series||3)+'" onchange="editarPlan(\''+dia+'\','+i+',\'series\',this.value)"> series x <input type="number" value="'+(ej.reps||8)+'" onchange="editarPlan(\''+dia+'\','+i+',\'reps\',this.value)"> reps, RIR <input type="number" value="'+(ej.rir||2)+'" onchange="editarPlan(\''+dia+'\','+i+',\'rir\',this.value)"></div>';
       div.appendChild(item);
     });
     const btn=document.createElement('button');
     btn.className='btn-agregar';
     btn.textContent='+ Agregar ejercicio';
-    btn.onclick=()=>agregarEjercicio(dia);
+    btn.onclick=function(){agregarEjercicio(dia);};
     div.appendChild(btn);
     cont.appendChild(div);
   });
@@ -78,9 +78,9 @@ function editarPlan(dia,i,campo,valor){
   rutina[dia][i][campo]=+valor;
   guardarRutina(false);
 }
-function guardarRutina(mostrar=true){
+function guardarRutina(mostrar){
   localStorage.setItem('af_rutina',JSON.stringify(rutina));
-  if(mostrar)alert('Rutina guardada ✅');
+  if(mostrar!==false)alert('Rutina guardada');
 }
 
 function renderCalendario(){
@@ -100,15 +100,15 @@ function renderCalendario(){
   for(let i=0;i<offset;i++)grid.appendChild(document.createElement('div'));
   const diasEnMes=new Date(año,mes+1,0).getDate();
   for(let d=1;d<=diasEnMes;d++){
-    const fecha=`${año}-${String(mes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const fecha=año+'-'+String(mes+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
     const el=document.createElement('div');
     el.className='dia';
     el.textContent=d;
     const diaSemana=DIAS[(new Date(año,mes,d).getDay()+6)%7];
     if(rutina[diaSemana]&&rutina[diaSemana].length)el.classList.add('toca');
     if(registros[fecha])el.classList.add('hecho');
-    if(descargas.includes(fecha))el.classList.add('descarga');
-    el.onclick=()=>abrirRegistro(fecha);
+    if(descargas.indexOf(fecha)>=0)el.classList.add('descarga');
+    el.onclick=function(){abrirRegistro(fecha);};
     grid.appendChild(el);
   }
 }
@@ -119,15 +119,16 @@ function cambiarMes(delta){
 
 function abrirRegistro(fecha){
   diaSeleccionado=fecha;
-  const [a,m,d]=fecha.split('-').map(Number);
+  const partes=fecha.split('-').map(Number);
+  const a=partes[0],m=partes[1],d=partes[2];
   const diaSemana=DIAS[(new Date(a,m-1,d).getDay()+6)%7];
-  document.getElementById('registro-titulo').textContent=`${diaSemana} ${d}/${m}`;
+  document.getElementById('registro-titulo').textContent=diaSemana+' '+d+'/'+m;
   const cont=document.getElementById('registro-contenedor');
   cont.innerHTML='';
   const ejercicios=rutina[diaSemana]||[];
   const reg=registros[fecha]||{};
   if(!ejercicios.length){
-    cont.innerHTML='<p style="color:var(--text-soft);font-size:14px;">No hay ejercicios en tu rutina para este día.</p>';
+    cont.innerHTML='<p style="color:#666;font-size:14px;">No hay ejercicios en tu rutina para este día.</p>';
   }else{
     ejercicios.forEach((ej,i)=>{
       const data=(reg.ejercicios&&reg.ejercicios[i])||{};
@@ -137,21 +138,27 @@ function abrirRegistro(fecha){
       const nSeries=data.series&&data.series.length?data.series.length:ej.series;
       for(let s=0;s<nSeries;s++){
         const sd=(data.series&&data.series[s])||{};
-        seriesHtml+=`<div class="serie-fila"><span class="num">S${s+1}</span>
-          <input type="number" placeholder="kg" data-serie="${s}" data-campo="peso" value="${sd.peso||''}">
-          <input type="number" placeholder="reps" data-serie="${s}" data-campo="reps" value="${sd.reps||''}">
-          <input type="number" placeholder="RIR" data-serie="${s}" data-campo="rir" value="${sd.rir||''}">
-        </div>`;
+        seriesHtml+='<div class="serie-fila"><span class="num">S'+(s+1)+'</span>'+
+          '<input type="number" placeholder="kg" data-serie="'+s+'" data-campo="peso" value="'+(sd.peso||'')+'">'+
+          '<input type="number" placeholder="reps" data-serie="'+s+'" data-campo="reps" value="'+(sd.reps||'')+'">'+
+          '<input type="number" placeholder="RIR" data-serie="'+s+'" data-campo="rir" value="'+(sd.rir||'')+'">'+
+          '</div>';
       }
-      card.innerHTML=`<div class="ejercicio-nombre">${ej.nombre}</div>${seriesHtml}`;
+      card.innerHTML='<div class="ejercicio-nombre">'+ej.nombre+'</div>'+seriesHtml;
       card.dataset.ejercicio=ej.nombre;
       cont.appendChild(card);
     });
   }
   document.getElementById('reg-notas').value=reg.notas||'';
   const foto=document.getElementById('foto-preview');
-  if(reg.foto){foto.src=reg.foto;foto.classList.remove('oculto');foto.dataset.data=reg.foto;}
-  else{foto.classList.add('oculto');foto.dataset.data='';}
+  if(reg.foto){
+    foto.src=reg.foto;
+    foto.classList.remove('oculto');
+    foto.dataset.data=reg.foto;
+  }else{
+    foto.classList.add('oculto');
+    foto.dataset.data='';
+  }
   document.querySelectorAll('.pantalla').forEach(x=>x.classList.remove('activa'));
   document.getElementById('pantalla-registro').classList.add('activa');
   window.scrollTo(0,0);
@@ -161,7 +168,7 @@ function previewFoto(e){
   const file=e.target.files[0];
   if(!file)return;
   const reader=new FileReader();
-  reader.onload=ev=>{
+  reader.onload=function(ev){
     const foto=document.getElementById('foto-preview');
     foto.src=ev.target.result;
     foto.classList.remove('oculto');
@@ -182,22 +189,27 @@ function guardarRegistro(){
       fila.querySelectorAll('input').forEach(inp=>obj[inp.dataset.campo]=inp.value);
       series.push(obj);
     });
-    ejercicios.push({nombre,series});
+    ejercicios.push({nombre:nombre,series:series});
   });
+  const fotoEl=document.getElementById('foto-preview');
+  const fotoData=(fotoEl&&fotoEl.dataset&&fotoEl.dataset.data)?fotoEl.dataset.data:'';
   registros[diaSeleccionado]={
-    ejercicios,
+    ejercicios:ejercicios,
     notas:document.getElementById('reg-notas').value,
-    foto:document.getElementById('foto-preview').dataset.data||''
+    foto:fotoData
   };
   localStorage.setItem('af_registros',JSON.stringify(registros));
-  alert('Entrenamiento guardado ✅');
+  alert('Entrenamiento guardado');
   irA('calendario');
 }
 
 function marcarDescarga(){
   if(!diaSeleccionado)return;
-  if(descargas.includes(diaSeleccionado))descargas=descargas.filter(f=>f!==diaSeleccionado);
-  else descargas.push(diaSeleccionado);
+  if(descargas.indexOf(diaSeleccionado)>=0){
+    descargas=descargas.filter(function(f){return f!==diaSeleccionado;});
+  }else{
+    descargas.push(diaSeleccionado);
+  }
   localStorage.setItem('af_descargas',JSON.stringify(descargas));
   alert('Día marcado como descarga');
   irA('calendario');
@@ -235,7 +247,7 @@ function guardarMedicion(){
     muslos:document.getElementById('m-muslos').value
   };
   localStorage.setItem('af_mediciones',JSON.stringify(mediciones));
-  alert('Medición guardada ✅');
+  alert('Medición guardada');
   irA('calendario');
 }
 
@@ -244,66 +256,77 @@ function renderStats(){
   cont.innerHTML='';
   const fechas=Object.keys(registros).sort();
   if(!fechas.length){
-    cont.innerHTML='<p style="color:var(--text-soft);">Aún no hay entrenamientos registrados.</p>';
+    cont.innerHTML='<p style="color:#666;">Aún no hay entrenamientos registrados.</p>';
     return;
   }
   const ultimos=fechas.slice(-8);
-  const volumenes=ultimos.map(f=>{
+  const volumenes=ultimos.map(function(f){
     let total=0;
-    (registros[f].ejercicios||[]).forEach(e=>{
-      (e.series||[]).forEach(s=>total+=(+s.peso||0)*(+s.reps||0));
+    (registros[f].ejercicios||[]).forEach(function(e){
+      (e.series||[]).forEach(function(s){total+=(+s.peso||0)*(+s.reps||0);});
     });
     return {fecha:f,vol:total};
   });
-  const maxVol=Math.max(...volumenes.map(v=>v.vol),1);
+  let maxVol=1;
+  volumenes.forEach(function(v){if(v.vol>maxVol)maxVol=v.vol;});
   const card=document.createElement('div');
   card.className='stat-card';
-  card.innerHTML='<b>📊 Volumen total por sesión</b><div class="barras">'+
-    volumenes.map(v=>`<div class="barra" style="height:${(v.vol/maxVol*100)}%;"><span>${Math.round(v.vol)}</span></div>`).join('')+
-    '</div><div class="barra-label">'+volumenes.map(v=>v.fecha.slice(5)).join(' &nbsp; ')+'</div>';
+  let barrasHtml='';
+  volumenes.forEach(function(v){
+    barrasHtml+='<div class="barra" style="height:'+(v.vol/maxVol*100)+'%;"><span>'+Math.round(v.vol)+'</span></div>';
+  });
+  card.innerHTML='<b>Volumen total por sesión</b><div class="barras">'+barrasHtml+'</div><div class="barra-label">'+volumenes.map(function(v){return v.fecha.slice(5);}).join(' &nbsp; ')+'</div>';
   cont.appendChild(card);
 
   const mejores={};
-  fechas.forEach(f=>{
-    (registros[f].ejercicios||[]).forEach(e=>{
-      (e.series||[]).forEach(s=>{
+  fechas.forEach(function(f){
+    (registros[f].ejercicios||[]).forEach(function(e){
+      (e.series||[]).forEach(function(s){
         if(!mejores[e.nombre]||(+s.peso||0)>mejores[e.nombre])mejores[e.nombre]=+s.peso||0;
       });
     });
   });
   const card2=document.createElement('div');
   card2.className='stat-card';
-  card2.innerHTML='<b>🏆 Mejores marcas (PRs)</b>'+
-    Object.entries(mejores).map(([k,v])=>`<div class="alerta">${k}: <b>${v} kg</b></div>`).join('');
+  let prHtml='';
+  Object.keys(mejores).forEach(function(k){
+    prHtml+='<div class="alerta">'+k+': <b>'+mejores[k]+' kg</b></div>';
+  });
+  card2.innerHTML='<b>Mejores marcas (PRs)</b>'+prHtml;
   cont.appendChild(card2);
 
   if(Object.keys(mediciones).length){
     const ms=Object.entries(mediciones).sort();
     const card3=document.createElement('div');
     card3.className='stat-card';
-    card3.innerHTML='<b>📏 Evolución de medidas</b>'+
-      ms.map(([k,m])=>`<div class="medicion-card">${k}: Peso ${m.peso||'-'} · Brazos ${m.brazos||'-'} · Cintura ${m.cintura||'-'} · Glúteos ${m.gluteos||'-'}</div>`).join('');
+    let medHtml='';
+    ms.forEach(function(par){
+      const k=par[0],m=par[1];
+      medHtml+='<div class="medicion-card">'+k+': Peso '+(m.peso||'-')+' · Brazos '+(m.brazos||'-')+' · Cintura '+(m.cintura||'-')+' · Glúteos '+(m.gluteos||'-')+'</div>';
+    });
+    card3.innerHTML='<b>Evolución de medidas</b>'+medHtml;
     cont.appendChild(card3);
   }
 
   const card4=document.createElement('div');
   card4.className='stat-card';
-  card4.innerHTML='<b>🔔 Aviso</b>'+(volumenes.length>=3?'<div class="alerta">Revisa tu volumen semanal. Si llevas 3 semanas subiendo, considera descarga.</div>':'<div class="alerta">Aún no hay suficientes datos para avisarte.</div>');
+  card4.innerHTML='<b>Aviso</b>'+(volumenes.length>=3?'<div class="alerta">Revisa tu volumen semanal. Si llevas 3 semanas subiendo, considera descarga.</div>':'<div class="alerta">Aún no hay suficientes datos para avisarte.</div>');
   cont.appendChild(card4);
 }
 
 function abrirGaleria(){
   const cont=document.getElementById('galeria-contenedor');
   cont.innerHTML='';
-  const conFoto=Object.entries(registros).filter(([f,r])=>r.foto).sort();
+  const conFoto=Object.entries(registros).filter(function(par){return par[1].foto;}).sort();
   if(!conFoto.length){
-    cont.innerHTML='<p style="color:var(--text-soft);">Aún no hay fotos guardadas.</p>';
+    cont.innerHTML='<p style="color:#666;">Aún no hay fotos guardadas.</p>';
   }else{
-    conFoto.forEach(([f,r])=>{
+    conFoto.forEach(function(par){
+      const f=par[0],r=par[1];
       const img=document.createElement('img');
       img.src=r.foto;
       img.title=f;
-      img.onclick=()=>{document.getElementById('comp-antes').value=f;};
+      img.onclick=function(){document.getElementById('comp-antes').value=f;};
       cont.appendChild(img);
     });
   }
@@ -311,9 +334,10 @@ function abrirGaleria(){
   const selB=document.getElementById('comp-despues');
   selA.innerHTML='';
   selB.innerHTML='';
-  conFoto.forEach(([f])=>{
-    selA.innerHTML+=`<option value="${f}">${f}</option>`;
-    selB.innerHTML+=`<option value="${f}">${f}</option>`;
+  conFoto.forEach(function(par){
+    const f=par[0];
+    selA.innerHTML+='<option value="'+f+'">'+f+'</option>';
+    selB.innerHTML+='<option value="'+f+'">'+f+'</option>';
   });
   if(conFoto.length)selB.selectedIndex=conFoto.length-1;
   irA('galeria');
@@ -325,15 +349,15 @@ function compararFotos(){
   const cont=document.getElementById('comparar-contenedor');
   cont.innerHTML='';
   if(registros[a]&&registros[a].foto){
-    cont.innerHTML+=`<div><img src="${registros[a].foto}"><div class="comp-label">Antes: ${a}</div></div>`;
+    cont.innerHTML+='<div><img src="'+registros[a].foto+'"><div class="comp-label">Antes: '+a+'</div></div>';
   }
   if(registros[b]&&registros[b].foto){
-    cont.innerHTML+=`<div><img src="${registros[b].foto}"><div class="comp-label">Después: ${b}</div></div>`;
+    cont.innerHTML+='<div><img src="'+registros[b].foto+'"><div class="comp-label">Después: '+b+'</div></div>';
   }
 }
 
 function exportarDatos(){
-  const data={rutina,registros,datos,mediciones,descargas};
+  const data={rutina:rutina,registros:registros,datos:datos,mediciones:mediciones,descargas:descargas};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
@@ -345,10 +369,10 @@ function importarDatos(){
   const input=document.createElement('input');
   input.type='file';
   input.accept='.json';
-  input.onchange=e=>{
+  input.onchange=function(e){
     const file=e.target.files[0];
     const reader=new FileReader();
-    reader.onload=ev=>{
+    reader.onload=function(ev){
       try{
         const data=JSON.parse(ev.target.result);
         if(data.rutina)rutina=data.rutina;
@@ -361,7 +385,7 @@ function importarDatos(){
         localStorage.setItem('af_datos',JSON.stringify(datos));
         localStorage.setItem('af_mediciones',JSON.stringify(mediciones));
         localStorage.setItem('af_descargas',JSON.stringify(descargas));
-        alert('Datos importados ✅');
+        alert('Datos importados');
         irA('inicio');
       }catch(e){alert('Archivo inválido');}
     };
