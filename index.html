@@ -331,9 +331,7 @@ function guardarMedicion(){
   mediciones[semana]={peso:document.getElementById('m-peso').value,brazos:document.getElementById('m-brazos').value,cintura:document.getElementById('m-cintura').value,busto:document.getElementById('m-busto').value,gluteos:document.getElementById('m-gluteos').value,muslos:document.getElementById('m-muslos').value};
   localStorage.setItem('af_mediciones',JSON.stringify(mediciones));
   alert('Medición guardada ✅');irA('calendario');
-}
-
-function renderStats(){
+}function renderStats(){
   const cont=document.getElementById('stats-contenedor');cont.innerHTML='';
   const fechas=Object.keys(registros).sort();
   if(!fechas.length){cont.innerHTML='<p style="color:var(--text-soft);">Aún no hay entrenamientos registrados.</p>';return;}
@@ -381,9 +379,4 @@ function abrirGaleria(){
 function compararFotos(){
   const a=document.getElementById('comp-antes').value;const b=document.getElementById('comp-despues').value;
   const cont=document.getElementById('comparar-contenedor');cont.innerHTML='';
-  if(registros[a]&&registros[a].foto){cont.innerHTML+=`<div><img src="${registros[a].foto}"><div class="comp-label">Antes: ${a}</div></div>`;}
-  if(registros[b]&&registros[b].foto){cont.innerHTML+=`<div><img src="${registros[b].foto}"><div class="comp-label">Después: ${b}</div></div>`;}
-}
-
-function exportarDatos(){
-  const data={rutina,registros,datos,mediciones,descargas};
+  if(registros[a]&&registros[a].foto){cont.innerHTML+=`<div><img src="${registros[a].foto}"><div class="comp-label">Antes
